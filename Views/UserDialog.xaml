@@ -1,0 +1,53 @@
+<Window x:Class="UserManager.Views.UserDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="440" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource BgBrush}">
+    <Border Margin="20" Background="White" CornerRadius="10" Padding="28">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" Opacity="0.08" ShadowDepth="4" Direction="270"/>
+        </Border.Effect>
+        <StackPanel>
+            <TextBlock x:Name="TitleLabel" FontSize="18" FontWeight="Bold"
+                       Foreground="{StaticResource TextBrush}" Margin="0,0,0,22"/>
+
+            <!-- Full Name -->
+            <TextBlock Text="Full Name" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="FullNameBox" Style="{StaticResource InputBox}" Margin="0,0,0,14"/>
+
+            <!-- Username -->
+            <TextBlock Text="Username" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="UsernameBox" Style="{StaticResource InputBox}" Margin="0,0,0,14"/>
+
+            <!-- Email -->
+            <TextBlock Text="Email" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="EmailBox" Style="{StaticResource InputBox}" Margin="0,0,0,14"/>
+
+            <!-- Password -->
+            <TextBlock x:Name="PasswordLabel" Style="{StaticResource FieldLabel}"/>
+            <PasswordBox x:Name="PasswordBox" Style="{StaticResource InputPwd}" Margin="0,0,0,14"/>
+
+            <!-- Role -->
+            <TextBlock Text="Role" Style="{StaticResource FieldLabel}"/>
+            <ComboBox x:Name="RoleBox" Margin="0,0,0,20" Height="38" FontSize="14"
+                      Padding="10,0" VerticalContentAlignment="Center"
+                      BorderBrush="{StaticResource BorderBrush}">
+                <ComboBoxItem Content="User"/>
+                <ComboBoxItem Content="Admin"/>
+            </ComboBox>
+
+            <!-- Validation error -->
+            <TextBlock x:Name="ErrorLabel" Foreground="{StaticResource DangerBrush}"
+                       FontSize="13" TextWrapping="Wrap" Margin="0,0,0,14"
+                       Visibility="Collapsed"/>
+
+            <!-- Action buttons -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancel" Style="{StaticResource GhostBtn}" IsCancel="True" Margin="0,0,8,0"/>
+                <Button Content="Save User" Style="{StaticResource PrimaryBtn}" Click="OnSaveClick"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
